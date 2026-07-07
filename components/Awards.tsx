@@ -7,9 +7,10 @@ import { fadeUp, SectionHeader, staggerContainer } from "./SectionHeader";
 
 export function Awards() {
   return (
-    <section id="awards" className="section-padding bg-sky-50/70 dark:bg-sky-950/20">
+    <section id="awards" className="section-padding border-t border-line bg-surface/40">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
+          eyebrow="05 — Awards"
           title="Awards & Certifications"
           description="Awards and certificates showing applied AI momentum across international AI applications, embedded systems, and student research conferences."
           align="center"
@@ -31,36 +32,26 @@ export function Awards() {
                 variants={fadeUp}
                 whileHover={{ y: -6, scale: 1.01 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                className="rounded-lg border border-slate-200 bg-white/90 p-6 text-center shadow-sm dark:border-white/10 dark:bg-white/[0.04]"
+                className="flex h-full flex-col rounded-xl border border-line bg-surface p-6 shadow-sm"
               >
-                <div className="grid justify-items-center gap-4">
-                  <div className="grid size-12 shrink-0 place-items-center rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300">
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <div className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-strong">
                     <Icon size={23} aria-hidden="true" />
                   </div>
-                  <div>
-                    <div className="flex flex-wrap items-center justify-center gap-3">
-                      <h3 className="text-xl font-semibold text-slate-950 dark:text-white">
-                        {award.title}
-                      </h3>
-                      <span className="rounded-full bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
-                        {award.date}
-                      </span>
-                    </div>
-                    <p className="mt-2 font-semibold text-blue-700 dark:text-blue-300">
-                      {award.achievement}
-                    </p>
-                    {award.project ? (
-                      <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">
-                        Project: {award.project}
-                      </p>
-                    ) : null}
-                    {award.description ? (
-                      <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                        {award.description}
-                      </p>
-                    ) : null}
-                  </div>
+                  <span className="rounded-full bg-accent/10 px-3 py-1 font-mono text-xs font-semibold text-accent-strong">
+                    {award.date}
+                  </span>
                 </div>
+                <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                  {award.title}
+                </h3>
+                <p className="mt-2 font-semibold text-accent-strong">{award.achievement}</p>
+                {award.project ? (
+                  <p className="mt-3 text-sm font-semibold text-ink">Project: {award.project}</p>
+                ) : null}
+                {award.description ? (
+                  <p className="mt-3 text-sm leading-7 text-ink-muted">{award.description}</p>
+                ) : null}
               </motion.article>
             );
           })}

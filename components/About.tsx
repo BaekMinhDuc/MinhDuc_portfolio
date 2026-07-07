@@ -8,9 +8,10 @@ import { SkillCard } from "./SkillCard";
 
 export function About() {
   return (
-    <section id="about" className="section-padding">
+    <section id="about" className="section-padding border-t border-line">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
+          eyebrow="01 — About"
           title="Education, Skills & Applied AI"
           description={portfolio.about}
           align="center"
@@ -21,29 +22,27 @@ export function About() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            className="rounded-lg border border-slate-200 bg-white/90 p-7 text-center shadow-sm dark:border-white/10 dark:bg-white/[0.04]"
+            className="rounded-xl border border-line bg-surface p-7 shadow-sm"
           >
-            <div className="mx-auto grid size-14 place-items-center rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300">
-              <GraduationCap size={26} aria-hidden="true" />
+            <div className="flex items-center gap-4">
+              <div className="grid size-13 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-strong">
+                <GraduationCap size={25} aria-hidden="true" />
+              </div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
+                Education
+              </p>
             </div>
-            <p className="mt-5 text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-              Education
-            </p>
-            <h3 className="mx-auto mt-2 max-w-xl text-2xl font-semibold leading-tight text-slate-950 dark:text-white">
+            <h3 className="mt-5 font-display text-2xl font-semibold leading-tight tracking-tight text-ink">
               {portfolio.education.school}
             </h3>
-            <p className="mx-auto mt-4 max-w-2xl text-base font-semibold leading-7 text-slate-800 dark:text-slate-100">
+            <p className="mt-3 text-base font-semibold leading-7 text-ink">
               {portfolio.education.degree}
             </p>
-            <div className="mt-6 grid gap-3 text-sm text-slate-600 sm:grid-cols-2 dark:text-slate-300">
-              <p className="rounded-lg bg-slate-50 p-4 dark:bg-white/[0.04]">
-                {portfolio.education.period}
-              </p>
-              <p className="rounded-lg bg-slate-50 p-4 dark:bg-white/[0.04]">
-                {portfolio.education.cpa}
-              </p>
+            <div className="mt-6 grid gap-3 font-mono text-sm text-ink-muted sm:grid-cols-2">
+              <p className="rounded-lg bg-surface-2/70 p-4">{portfolio.education.period}</p>
+              <p className="rounded-lg bg-surface-2/70 p-4">{portfolio.education.cpa}</p>
             </div>
-            <p className="mx-auto mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-sky-500/10 px-4 py-2 text-sm font-semibold text-sky-700 dark:text-sky-300">
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-2 text-sm font-semibold text-accent-strong">
               <BookOpen size={16} aria-hidden="true" />
               {portfolio.education.focus}
             </p>
@@ -67,7 +66,7 @@ export function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid gap-4 text-center sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
           {portfolio.highlights.map((item) => {
             const Icon = item.icon;
@@ -76,15 +75,15 @@ export function About() {
               <motion.article
                 key={item.title}
                 variants={fadeUp}
-                className="rounded-lg border border-slate-200 bg-white/85 p-6 shadow-sm transition hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-500/10 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-sky-300/60"
+                className="rounded-xl border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10"
               >
-                <div className="mx-auto mb-5 grid size-12 place-items-center rounded-lg bg-slate-950 text-sky-200 dark:bg-white/10">
+                <div className="mb-5 grid size-12 place-items-center rounded-lg bg-accent/10 text-accent-strong">
                   <Icon size={23} aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-semibold text-slate-950 dark:text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                  {item.description}
-                </p>
+                <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-ink-muted">{item.description}</p>
               </motion.article>
             );
           })}

@@ -65,6 +65,16 @@ export type Project = {
   technical?: string[];
   tools?: string[];
   highlights?: string[];
+  /** Public repo URL — the GitHub button is hidden when absent (private / company work). */
+  github?: string;
+  /** Optional screenshot/GIF under /public — an HUD placeholder renders when absent. */
+  image?: string;
+};
+
+export type HeroStat = {
+  value: string;
+  label: string;
+  detail: string;
 };
 
 export type ResearchItem = {
@@ -124,6 +134,23 @@ export const portfolio = {
     linkedin: "https://www.linkedin.com/in/baekminhduc",
     cv: "/Ngo_Pham_Minh_Duc_CV.pdf",
   },
+  heroStats: [
+    {
+      value: "60",
+      label: "cameras in real time",
+      detail: "15-20 FPS · Jetson AGX Orin",
+    },
+    {
+      value: "12",
+      label: "streams, CPU-only",
+      detail: "10 FPS · compressed YOLOv3",
+    },
+    {
+      value: "1st",
+      label: "Prize, AI Applications",
+      detail: "43rd HUST SRC · 05/2026",
+    },
+  ] satisfies HeroStat[],
   nav: [
     { label: "Home", href: "#home", id: "home" },
     { label: "About", href: "#about", id: "about" },

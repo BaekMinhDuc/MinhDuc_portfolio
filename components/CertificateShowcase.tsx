@@ -16,18 +16,19 @@ export function CertificateShowcase({ certificates }: CertificateShowcaseProps) 
   return (
     <motion.div
       variants={fadeUp}
-      className="mt-8 overflow-hidden rounded-lg border border-sky-200/80 bg-white/90 p-4 shadow-sm sm:p-6 dark:border-sky-300/10 dark:bg-white/[0.04]"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-80px" }}
+      className="mt-8 overflow-hidden rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6"
     >
       <div className="text-center">
-        <div>
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-sky-500/10 px-3 py-1 text-xs font-semibold uppercase text-sky-700 dark:text-sky-300">
-            <Sparkles size={14} aria-hidden="true" />
-            Verified Certificates
-          </div>
-          <h3 className="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">
-            Certificate Gallery
-          </h3>
+        <div className="mx-auto inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent-strong">
+          <Sparkles size={14} aria-hidden="true" />
+          Verified Certificates
         </div>
+        <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink">
+          Certificate Gallery
+        </h3>
       </div>
 
       <div className="certificate-marquee mt-6" aria-label="Certificate gallery">
@@ -38,9 +39,9 @@ export function CertificateShowcase({ certificates }: CertificateShowcaseProps) 
               href={certificate.pdf}
               target="_blank"
               rel="noreferrer"
-              className="group w-[min(82vw,370px)] shrink-0 rounded-lg border border-slate-200 bg-white p-3 text-center shadow-sm transition hover:-translate-y-1 hover:border-sky-300 hover:shadow-2xl hover:shadow-sky-500/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 dark:border-white/10 dark:bg-[#03111f]/70 dark:hover:border-sky-300/60"
+              className="group w-[min(82vw,370px)] shrink-0 rounded-xl border border-line bg-surface p-3 shadow-sm transition hover:-translate-y-1 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-slate-50 dark:bg-white/[0.04]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-2/60">
                 <Image
                   src={certificate.image}
                   alt={`Certificate preview: ${certificate.title}`}
@@ -48,22 +49,22 @@ export function CertificateShowcase({ certificates }: CertificateShowcaseProps) 
                   sizes="(max-width: 640px) 82vw, 370px"
                   className="object-contain p-2 transition duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-sky-700 shadow-sm backdrop-blur dark:bg-slate-950/80 dark:text-sky-200">
+                <span className="absolute right-3 top-3 rounded-full bg-surface/90 px-3 py-1 font-mono text-xs font-semibold text-accent-strong shadow-sm backdrop-blur">
                   {certificate.date}
                 </span>
               </div>
 
               <div className="px-2 pb-2 pt-4">
-                <h4 className="text-base font-semibold leading-6 text-slate-950 dark:text-white">
+                <h4 className="font-display text-base font-semibold leading-6 tracking-tight text-ink">
                   {certificate.title}
                 </h4>
-                <p className="mt-2 text-xs font-semibold uppercase leading-5 text-blue-700 dark:text-blue-300">
+                <p className="mt-2 font-mono text-xs font-medium uppercase leading-5 tracking-wide text-accent-strong">
                   {certificate.issuer}
                 </p>
-                <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                <p className="mt-3 text-sm leading-6 text-ink-muted">
                   {certificate.description}
                 </p>
-                <span className="mt-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-sky-700 transition group-hover:text-blue-700 dark:text-sky-300 dark:group-hover:text-blue-200">
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-strong transition group-hover:text-ink">
                   Open Certificate
                   <ExternalLink
                     size={15}
