@@ -6,10 +6,9 @@ import { fadeUp, SectionHeader, staggerContainer } from "./SectionHeader";
 
 export function AcademicResearch() {
   return (
-    <section id="research" className="section-padding border-t border-line">
+    <section id="research" className="section-padding">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="04 — Research"
           title="Conference Research"
           description="Academic research projects from HUST student research conferences, built around multi-camera monitoring, Vietnamese speech AI, and CPU-only face detection."
           align="center"
@@ -29,25 +28,25 @@ export function AcademicResearch() {
               <motion.article
                 key={item.title}
                 variants={fadeUp}
-                className="flex h-full flex-col rounded-xl border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10"
+                className="rounded-lg border border-slate-200 bg-white/85 p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-cyan-300/60"
               >
-                <div className="mb-5 flex items-start justify-between gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent-strong">
+                <div className="mb-6 grid justify-items-center gap-4">
+                  <div className="grid size-12 place-items-center rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
                     <Icon size={23} aria-hidden="true" />
                   </div>
-                  <span className="rounded-full bg-surface-2 px-3 py-1 text-right font-mono text-[11px] font-medium leading-5 text-ink-muted">
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold leading-5 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
                     {item.focus}
                   </span>
                 </div>
-                <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-4 flex-1 text-sm leading-7 text-ink-muted">{item.description}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
+                <h3 className="text-xl font-semibold text-slate-950 dark:text-white">{item.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                  {item.description}
+                </p>
+                <div className="mt-6 flex flex-wrap justify-center gap-2">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-line px-3 py-1.5 font-mono text-xs font-medium text-ink-muted"
+                      className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300"
                     >
                       {tag}
                     </span>

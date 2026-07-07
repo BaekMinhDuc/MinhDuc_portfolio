@@ -1,21 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { motion } from "framer-motion";
 import { portfolio } from "@/data/portfolio";
 import { ProjectCard } from "./ProjectCard";
-import { ProjectModal } from "./ProjectModal";
 import { SectionHeader, staggerContainer } from "./SectionHeader";
 
 export function Projects() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const openProject = openIndex !== null ? portfolio.projects[openIndex] : null;
-
   return (
-    <section id="projects" className="section-padding border-t border-line bg-surface/40">
+    <section id="projects" className="section-padding bg-sky-50/70 dark:bg-sky-950/20">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="03 — Projects"
           title="Technical AI Projects"
           description="Technical project work focused on object detection, face recognition, model compression, and edge AI deployment for real-time multi-camera systems."
           align="center"
@@ -29,25 +23,10 @@ export function Projects() {
           className="mt-12 grid gap-5 lg:grid-cols-2"
         >
           {portfolio.projects.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              index={index}
-              onOpen={() => setOpenIndex(index)}
-            />
+            <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </motion.div>
       </div>
-
-      <AnimatePresence>
-        {openProject !== null && openIndex !== null ? (
-          <ProjectModal
-            project={openProject}
-            index={openIndex}
-            onClose={() => setOpenIndex(null)}
-          />
-        ) : null}
-      </AnimatePresence>
     </section>
   );
 }
