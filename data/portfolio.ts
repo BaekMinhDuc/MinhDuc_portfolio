@@ -237,7 +237,7 @@ export const portfolio = {
       title: "Vietnamese Voice2Text System",
       period: "05/2026",
       role: "AI Researcher",
-      event: "43rd HUST Student Research Conference",
+      event: "Graduation Thesis | 43rd HUST Student Research Conference",
       description:
         "Developed a Vietnamese Voice-to-Text system with speaker recognition and speaker diarization for live microphone input and edge-oriented inference.",
       problem: "Convert Vietnamese multi-speaker speech into text while preserving speaker-level information in real-time usage.",
@@ -300,6 +300,15 @@ export const portfolio = {
     },
   ] satisfies ResearchItem[],
   awards: [
+    {
+      title: "HUST Graduation Thesis Defense 2025.2",
+      date: "2026",
+      achievement: "Best Thesis of the Defense Committee",
+      project: "Vietnamese Voice2Text System",
+      description:
+        "Awarded Best Thesis by the defense committee at the School of Electrical and Electronic Engineering.",
+      icon: GraduationCap,
+    },
     {
       title: "43rd HUST Student Research Conference",
       date: "05/2026",
