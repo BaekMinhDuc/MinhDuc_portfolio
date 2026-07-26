@@ -81,7 +81,7 @@ textarea {
   display: flex;
   width: max-content;
   gap: 1rem;
-  animation: certificate-marquee 34s linear infinite;
+  animation: certificate-marquee var(--marquee-duration, 34s) linear infinite;
   will-change: transform;
 }
 

@@ -352,6 +352,22 @@ export const portfolio = {
       image: "/certificates/voice-recognition-certificate.jpg",
       pdf: "/certificates/voice-recognition-certificate.pdf",
     },
+    {
+      title: "2026 Best AI Awards Finalist",
+      date: "04/2026",
+      issuer: "Ministry of Economic Affairs, Taiwan",
+      description: "Finalist certificate in the AI Application / International Company category for the Civil Intelligent Sensing System.",
+      image: "/certificates/best-ai-awards-taiwan.jpg",
+      pdf: "/certificates/best-ai-awards-taiwan.pdf",
+    },
+    {
+      title: "42nd HUST Student Research Conference",
+      date: "06/2025",
+      issuer: "Hanoi University of Science and Technology",
+      description: "Certificate of participation in the 42nd Student Research Conference with CPU-only multi-camera face detection research.",
+      image: "/certificates/student-research-conference-42.jpg",
+      pdf: "/certificates/student-research-conference-42.pdf",
+    },
   ] satisfies FeaturedCertificate[],
   contacts: [
     {

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Sparkles } from "lucide-react";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { FeaturedCertificate } from "@/data/portfolio";
 import { fadeUp } from "./SectionHeader";
 
@@ -31,7 +32,10 @@ export function CertificateShowcase({ certificates }: CertificateShowcaseProps) 
       </div>
 
       <div className="certificate-marquee mt-6" aria-label="Certificate gallery">
-        <div className="certificate-track">
+        <div
+          className="certificate-track"
+          style={{ "--marquee-duration": `${certificates.length * 11}s` } as CSSProperties}
+        >
           {loopingCertificates.map((certificate, index) => (
             <a
               key={`${certificate.title}-${index}`}
