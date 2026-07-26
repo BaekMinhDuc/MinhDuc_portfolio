@@ -26,7 +26,7 @@ export function Contact() {
     <section id="contact" className="section-padding">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Contact & Collaboration"
+          title="Contact"
           description="Open to AI Engineer roles, research collaborations, and graduate research opportunities in Computer Vision, Speech AI, and Edge AI."
           align="center"
         />

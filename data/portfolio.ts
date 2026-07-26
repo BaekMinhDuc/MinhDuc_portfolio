@@ -43,7 +43,6 @@ export type Education = {
   school: string;
   degree: string;
   period: string;
-  cpa: string;
   focus: string;
 };
 
@@ -70,6 +69,7 @@ export type Project = {
 export type ResearchItem = {
   title: string;
   focus: string;
+  badge?: string;
   description: string;
   tags: string[];
   icon: LucideIcon;
@@ -106,8 +106,6 @@ export const portfolio = {
     headline: "Ngo Pham Minh Duc",
     mainTitle: "AI Engineer",
     roleLine: "AI Engineer | AI Researcher",
-    tagline:
-      "I build optimized Computer Vision and Speech AI systems for real-time edge deployment.",
     titles: [
       "AI Engineer",
       "AI Researcher",
@@ -174,8 +172,8 @@ export const portfolio = {
       period: "05/2026 - Present",
       type: "Internship",
       description: [
-        "Developed real-time camera-based AI modules for behavior and event analysis, focusing on object detection, face recognition, and edge deployment.",
-        "Optimized AI models with ONNX/TensorRT-oriented deployment workflows for edge devices, improving inference readiness for real-time camera workloads.",
+        "Developed AI solutions for behavior and event analysis using camera-based systems for real-world surveillance applications.",
+        "Optimized and deployed AI models on edge devices to achieve efficient real-time inference with limited computational resources.",
       ],
     },
     {
@@ -184,10 +182,10 @@ export const portfolio = {
       period: "03/2025 - Present",
       type: "Research",
       description: [
-        "Member of the AI research group and AI/ML training team.",
-        "Conducted applied research in Machine Learning, Computer Vision, Speech AI, and AIoT prototypes.",
-        "Collaborated on algorithm development, model optimization, and end-to-end AI system prototyping.",
-        "Built edge-oriented research systems including 60-camera monitoring on Jetson AGX Orin and CPU-only multi-camera face detection.",
+        "Member of the AI research group and the AI/ML training team.",
+        "Conducted applied research in Machine Learning and Computer Vision projects.",
+        "Collaborated on algorithm development, model optimization, and AI system prototyping.",
+        "Built and optimized AI models for real-world and AIoT applications with a focus on performance and efficiency.",
       ],
     },
   ] satisfies TimelineEntry[],
@@ -195,29 +193,23 @@ export const portfolio = {
     school: "Hanoi University of Science and Technology",
     degree: "Bachelor's Degree in Electronics and Telecommunications Engineering",
     period: "10/2022 - 08/2026",
-    cpa: "CPA: 3.0/4.0",
     focus: "Smart Embedded Systems & IoT",
   } satisfies Education,
   skillGroups: [
     {
-      title: "Core AI",
+      title: "Programming Languages",
+      icon: Code2,
+      skills: ["C/C++", "Python", "CUDA"],
+    },
+    {
+      title: "AI / ML",
       icon: BrainCircuit,
-      skills: ["Computer Vision", "Speech Recognition", "Face Recognition", "Speaker Diarization"],
+      skills: ["Deep Learning", "Model Optimization", "Face Recognition", "Speech Recognition"],
     },
     {
-      title: "Optimization & Deployment",
-      icon: Zap,
-      skills: ["ONNX", "TensorRT", "Pruning", "Quantization", "Knowledge Distillation", "CUDA"],
-    },
-    {
-      title: "Edge / AIoT",
-      icon: Network,
-      skills: ["NVIDIA Jetson", "Multi-camera Systems", "Real-time Inference", "Camera Streams"],
-    },
-    {
-      title: "Programming & Tools",
+      title: "Frameworks & Tools",
       icon: Rocket,
-      skills: ["Python", "C/C++", "PyTorch", "OpenCV", "NumPy", "CUDA Toolkit"],
+      skills: ["PyTorch", "OpenCV", "ONNX", "TensorRT", "NumPy", "CUDA Toolkit"],
     },
   ] satisfies SkillGroup[],
   projects: [
@@ -233,45 +225,6 @@ export const portfolio = {
       technical: ["Pruning", "Knowledge Distillation", "Edge AI Optimization"],
       tools: ["PyTorch", "TensorRT", "ONNX", "OpenCV", "NVIDIA Jetson"],
     },
-    {
-      title: "Vietnamese Voice2Text System",
-      period: "05/2026",
-      role: "AI Researcher",
-      event: "Graduation Thesis | 43rd HUST Student Research Conference",
-      description:
-        "Developed a Vietnamese Voice-to-Text system with speaker recognition and speaker diarization for live microphone input and edge-oriented inference.",
-      problem: "Convert Vietnamese multi-speaker speech into text while preserving speaker-level information in real-time usage.",
-      contribution: "Integrated ASR, speaker recognition, diarization, and live microphone processing into a practical speech AI pipeline.",
-      result: "Built a real-time Vietnamese Speech AI prototype for edge-device deployment scenarios.",
-      technical: ["Vietnamese ASR", "Speaker Recognition", "Speaker Diarization", "Real-time Audio"],
-      tools: ["Python", "PyTorch", "Microphone Input", "Edge Inference"],
-    },
-    {
-      title: "Civil Intelligent Sensing System",
-      period: "05/2026",
-      role: "AI Researcher",
-      event: "First Prize - AI Applications Track",
-      description:
-        "Built a real-time urban monitoring system across multiple cameras on Jetson AGX Orin using VLMs, attribute-based person search, and parallel AI pipelines.",
-      problem: "Monitor urban multi-camera scenes and retrieve people/events efficiently on edge hardware.",
-      contribution: "Designed the multi-camera AI pipeline with VLM-assisted analysis, attribute-based person search, and parallel inference.",
-      result: "Achieved 15-20 FPS across 60 cameras on Jetson AGX Orin.",
-      technical: ["VLM", "Person Search", "Parallel AI Pipelines", "60 Cameras", "15-20 FPS"],
-      tools: ["Jetson AGX Orin", "PyTorch", "OpenCV", "TensorRT"],
-    },
-    {
-      title: "CPU-only Multi-camera Face Detection",
-      period: "05/2025",
-      role: "AI Researcher",
-      event: "42nd HUST Student Research Conference",
-      description:
-        "Optimized a multi-camera face detection system by compressing YOLOv3 and improving the video decoding pipeline for CPU-only deployment.",
-      problem: "Run multi-camera face detection without GPU acceleration while keeping practical real-time throughput.",
-      contribution: "Compressed YOLOv3 and optimized the video decoding/inference pipeline for CPU workloads.",
-      result: "Processed 12 camera streams at 10 FPS on CPU-only systems.",
-      technical: ["YOLOv3 Compression", "CPU-only Inference", "12 Camera Streams", "10 FPS"],
-      tools: ["Python", "OpenCV", "YOLOv3", "CPU Deployment"],
-    },
   ] satisfies Project[],
   research: [
     {
@@ -283,8 +236,9 @@ export const portfolio = {
       icon: Eye,
     },
     {
-      title: "Voice2Text",
+      title: "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",
       focus: "43rd HUST Student Scientific Research Conference | 05/2026",
+      badge: "Graduation Thesis",
       description:
         "Developed a Vietnamese Voice-to-Text system using state-of-the-art automatic speech recognition models, supporting speaker recognition and speaker diarization, optimized for real-time inference on edge devices from live microphone input.",
       tags: ["Vietnamese ASR", "Speaker Recognition", "Speaker Diarization", "Edge Inference"],
@@ -304,7 +258,7 @@ export const portfolio = {
       title: "HUST Graduation Thesis Defense 2025.2",
       date: "2026",
       achievement: "Best Thesis of the Defense Committee",
-      project: "Vietnamese Voice2Text System",
+      project: "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",
       description:
         "Awarded Best Thesis by the defense committee at the School of Electrical and Electronic Engineering.",
       icon: GraduationCap,

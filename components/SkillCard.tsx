@@ -26,7 +26,7 @@ export function SkillCard({ group }: SkillCardProps) {
         {group.skills.map((skill) => (
           <span
             key={skill}
-            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-sky-300/60 dark:hover:bg-sky-300/10 dark:hover:text-sky-200"
+            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-sky-300/60 dark:hover:bg-sky-300/10 dark:hover:text-sky-200"
           >
             {skill}
           </span>

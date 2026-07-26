@@ -10,18 +10,14 @@ export function About() {
   return (
     <section id="about" className="section-padding">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Education, Skills & Applied AI"
-          description={portfolio.about}
-          align="center"
-        />
+        <SectionHeader title="Education & Skills" description={portfolio.about} align="center" />
 
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 lg:grid-cols-[0.95fr_1.05fr]">
           <motion.article
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            className="rounded-lg border border-slate-200 bg-white/90 p-7 text-center shadow-sm dark:border-white/10 dark:bg-white/[0.04]"
+            className="flex flex-col justify-center rounded-lg border border-slate-200 bg-white/90 p-7 text-center shadow-sm dark:border-white/10 dark:bg-white/[0.04]"
           >
             <div className="mx-auto grid size-14 place-items-center rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300">
               <GraduationCap size={26} aria-hidden="true" />
@@ -29,20 +25,15 @@ export function About() {
             <p className="mt-5 text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
               Education
             </p>
-            <h3 className="mx-auto mt-2 max-w-xl text-2xl font-semibold leading-tight text-slate-950 dark:text-white">
+            <h3 className="mx-auto mt-2 max-w-md text-balance text-2xl font-semibold leading-tight text-slate-950 dark:text-white">
               {portfolio.education.school}
             </h3>
-            <p className="mx-auto mt-4 max-w-2xl text-base font-semibold leading-7 text-slate-800 dark:text-slate-100">
+            <p className="mx-auto mt-4 max-w-md text-balance text-base font-semibold leading-7 text-slate-800 dark:text-slate-100">
               {portfolio.education.degree}
             </p>
-            <div className="mt-6 grid gap-3 text-sm text-slate-600 sm:grid-cols-2 dark:text-slate-300">
-              <p className="rounded-lg bg-slate-50 p-4 dark:bg-white/[0.04]">
-                {portfolio.education.period}
-              </p>
-              <p className="rounded-lg bg-slate-50 p-4 dark:bg-white/[0.04]">
-                {portfolio.education.cpa}
-              </p>
-            </div>
+            <p className="mx-auto mt-6 w-fit rounded-lg bg-slate-50 px-6 py-4 text-sm text-slate-600 dark:bg-white/[0.04] dark:text-slate-300">
+              {portfolio.education.period}
+            </p>
             <p className="mx-auto mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-sky-500/10 px-4 py-2 text-sm font-semibold text-sky-700 dark:text-sky-300">
               <BookOpen size={16} aria-hidden="true" />
               {portfolio.education.focus}

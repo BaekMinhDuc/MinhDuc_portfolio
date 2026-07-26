@@ -33,7 +33,7 @@ export function TimelineItem({ item, index }: TimelineItemProps) {
             {item.type}
           </span>
         </div>
-        <p className="mt-2 text-sm font-semibold text-blue-700 dark:text-blue-300">
+        <p className="mt-2 text-balance text-sm font-semibold text-blue-700 dark:text-blue-300">
           {item.company}
         </p>
         <ul className="mt-5 space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300">

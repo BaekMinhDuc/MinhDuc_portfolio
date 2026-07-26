@@ -58,13 +58,13 @@ export function CertificateShowcase({ certificates }: CertificateShowcaseProps) 
               </div>
 
               <div className="px-2 pb-2 pt-4">
-                <h4 className="text-base font-semibold leading-6 text-slate-950 dark:text-white">
+                <h4 className="text-balance text-base font-semibold leading-6 text-slate-950 dark:text-white">
                   {certificate.title}
                 </h4>
-                <p className="mt-2 text-xs font-semibold uppercase leading-5 text-blue-700 dark:text-blue-300">
+                <p className="mt-2 text-balance text-xs font-semibold uppercase leading-5 text-blue-700 dark:text-blue-300">
                   {certificate.issuer}
                 </p>
-                <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                <p className="mt-3 text-pretty text-sm leading-6 text-slate-600 dark:text-slate-300">
                   {certificate.description}
                 </p>
                 <span className="mt-4 inline-flex items-center justify-center gap-2 text-sm font-semibold text-sky-700 transition group-hover:text-blue-700 dark:text-sky-300 dark:group-hover:text-blue-200">

@@ -39,15 +39,15 @@ export function SectionHeader({
     >
       <motion.h2
         variants={fadeUp}
-        className="mx-auto whitespace-nowrap text-[clamp(1.18rem,4vw,3.25rem)] font-semibold leading-tight text-slate-950 dark:text-white"
+        className="mx-auto text-balance text-[clamp(1.85rem,5vw,3.25rem)] font-semibold leading-tight text-slate-950 dark:text-white"
       >
         {title}
       </motion.h2>
       {description ? (
         <motion.p
           variants={fadeUp}
-          className={`mt-5 text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-300 ${
-            isCenter ? "mx-auto" : ""
+          className={`mt-5 text-pretty text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-300 ${
+            isCenter ? "mx-auto max-w-3xl" : "max-w-3xl"
           }`}
         >
           {description}

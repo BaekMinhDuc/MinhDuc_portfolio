@@ -9,8 +9,8 @@ export function AcademicResearch() {
     <section id="research" className="section-padding">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Conference Research"
-          description="Academic research projects from HUST student research conferences, built around multi-camera monitoring, Vietnamese speech AI, and CPU-only face detection."
+          title="Academic Research"
+          description="Research presented at HUST student scientific research conferences, covering multi-camera monitoring, Vietnamese speech AI, and CPU-only face detection."
           align="center"
         />
 
@@ -34,12 +34,19 @@ export function AcademicResearch() {
                   <div className="grid size-12 place-items-center rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
                     <Icon size={23} aria-hidden="true" />
                   </div>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold leading-5 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+                  {item.badge ? (
+                    <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase leading-5 text-cyan-700 dark:text-cyan-300">
+                      {item.badge}
+                    </span>
+                  ) : null}
+                  <span className="text-pretty rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold leading-5 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
                     {item.focus}
                   </span>
                 </div>
-                <h3 className="text-xl font-semibold text-slate-950 dark:text-white">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                <h3 className="text-balance text-xl font-semibold leading-snug text-slate-950 dark:text-white">
+                  {item.title}
+                </h3>
+                <p className="mt-4 text-pretty text-sm leading-7 text-slate-600 dark:text-slate-300">
                   {item.description}
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-2">

@@ -10,8 +10,8 @@ export function Awards() {
     <section id="awards" className="section-padding bg-sky-50/70 dark:bg-sky-950/20">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Awards & Certifications"
-          description="Awards and certificates showing applied AI momentum across international AI applications, embedded systems, and student research conferences."
+          title="Honors & Awards"
+          description="Recognition across international AI application tracks, embedded systems contests, and HUST student research conferences."
           align="center"
         />
 
@@ -39,7 +39,7 @@ export function Awards() {
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center justify-center gap-3">
-                      <h3 className="text-xl font-semibold text-slate-950 dark:text-white">
+                      <h3 className="text-balance text-xl font-semibold leading-snug text-slate-950 dark:text-white">
                         {award.title}
                       </h3>
                       <span className="rounded-full bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
@@ -50,7 +50,7 @@ export function Awards() {
                       {award.achievement}
                     </p>
                     {award.project ? (
-                      <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      <p className="mt-3 text-balance text-sm font-semibold text-slate-800 dark:text-slate-100">
                         Project: {award.project}
                       </p>
                     ) : null}

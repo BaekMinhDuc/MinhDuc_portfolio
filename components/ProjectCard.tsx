@@ -28,7 +28,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </span>
       </div>
       <div className="flex-1">
-        <h3 className="text-xl font-semibold leading-snug text-slate-950 dark:text-white">
+        <h3 className="text-balance text-xl font-semibold leading-snug text-slate-950 dark:text-white">
           {project.title}
         </h3>
         <div className="mt-3 flex flex-wrap justify-center gap-2 text-xs font-semibold uppercase text-blue-700 dark:text-blue-300">
