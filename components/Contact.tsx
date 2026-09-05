@@ -1,129 +1,171 @@
 "use client";
 
-import { FormEvent } from "react";
-import { motion } from "framer-motion";
-import { Send } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { fadeUp, SectionHeader, staggerContainer } from "./SectionHeader";
+import { SectionHeader } from "./SectionHeader";
+import { SocialIcon } from "./SocialIcon";
 
 export function Contact() {
+  const [copyStatus, setCopyStatus] = useState("");
+  const [draftOpened, setDraftOpened] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(portfolio.personal.email);
+      setCopyStatus("Email address copied.");
+    } catch {
+      setCopyStatus("Please select and copy the email address above.");
+    }
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "");
-    const phone = String(formData.get("phone") ?? "");
-    const email = String(formData.get("email") ?? "");
-    const message = String(formData.get("message") ?? "");
-    const subject = encodeURIComponent(`Portfolio contact from ${name || "visitor"}`);
+    const name = String(formData.get("name") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+    const subject = encodeURIComponent(
+      `Portfolio contact from ${name || "visitor"}`,
+    );
     const body = encodeURIComponent(
       `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\n${message}`,
     );
-
     window.location.href = `mailto:${portfolio.personal.email}?subject=${subject}&body=${body}`;
+    setDraftOpened(true);
   }
 
   return (
     <section id="contact" className="section-padding">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Contact"
-          description="Open to AI Engineer roles, research collaborations, and graduate research opportunities in Computer Vision, Speech AI, and Edge AI."
-          align="center"
-        />
-
-        <div className="mt-12 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid gap-4"
-          >
-            {portfolio.contacts.map((contact) => {
-              const Icon = contact.icon;
-
-              return (
-                <motion.a
+      <div className="page-container">
+        <SectionHeader number="06" title="Contact" />
+        <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
+          <div>
+            <p className="mb-6 max-w-md text-sm leading-7 text-muted">
+              AI engineering roles, research collaborations, and graduate
+              research opportunities.
+            </p>
+            <div className="grid gap-3">
+              {portfolio.contacts.map((contact) => (
+                <a
                   key={contact.label}
-                  variants={fadeUp}
                   href={contact.href}
-                  target={contact.href.startsWith("http") ? "_blank" : undefined}
-                  rel={contact.href.startsWith("http") ? "noreferrer" : undefined}
-                  className="group flex items-center gap-4 rounded-lg border border-slate-200 bg-white/85 p-5 shadow-sm transition hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-500/10 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-sky-300/60"
+                  target={
+                    contact.href.startsWith("http") ? "_blank" : undefined
+                  }
+                  rel={
+                    contact.href.startsWith("http") ? "noreferrer" : undefined
+                  }
+                  className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition hover:border-accent hover:bg-accent-soft"
                 >
-                  <div className="grid size-12 place-items-center rounded-lg bg-slate-950 text-sky-200 dark:bg-white/10">
-                    <Icon size={21} aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-                      {contact.label}
-                    </p>
-                    <p className="mt-1 break-words text-sm font-semibold text-slate-950 group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-200">
+                  <span className="icon-box">
+                    <SocialIcon name={contact.label} size={20} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11px] text-muted">{contact.label}</p>
+                    <p className="mt-1 break-words text-xs font-medium sm:text-sm">
                       {contact.value}
                     </p>
                   </div>
-                </motion.a>
-              );
-            })}
-          </motion.div>
-
-          <motion.form
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            onSubmit={handleSubmit}
-            className="rounded-lg border border-slate-200 bg-white/90 p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-white/[0.04]"
-          >
+                  <ArrowUpRight
+                    size={16}
+                    className="text-muted transition group-hover:text-accent"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="text-link mt-5"
+            >
+              {copyStatus === "Email address copied." ? (
+                <Check size={14} aria-hidden="true" />
+              ) : (
+                <Copy size={14} aria-hidden="true" />
+              )}
+              Copy email address
+            </button>
+            <p role="status" className="mt-2 min-h-5 text-xs text-muted">
+              {copyStatus}
+            </p>
+          </div>
+          <form onSubmit={handleSubmit} className="panel p-6 sm:p-8">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="icon-box tone-violet tone-icon">
+                <Mail size={21} strokeWidth={1.6} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-base font-semibold">Send a message</h3>
+              </div>
+            </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                Name
+              <label className="grid gap-2 text-xs font-medium">
+                Your name
                 <input
                   name="name"
                   required
                   autoComplete="name"
-                  className="h-12 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-400/10 dark:border-white/10 dark:bg-slate-950/70 dark:text-white"
+                  maxLength={120}
+                  className="form-field"
                   placeholder="Your name"
                 />
               </label>
-              <label className="grid gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-                Phone
+              <label className="grid gap-2 text-xs font-medium">
+                <span>
+                  Phone{" "}
+                  <span className="font-normal text-muted">(optional)</span>
+                </span>
                 <input
                   name="phone"
+                  type="tel"
                   autoComplete="tel"
-                  className="h-12 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-400/10 dark:border-white/10 dark:bg-slate-950/70 dark:text-white"
-                  placeholder="Your phone"
+                  maxLength={40}
+                  className="form-field"
+                  placeholder="Your phone number"
                 />
               </label>
             </div>
-            <label className="mt-5 grid gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-              Email
+            <label className="mt-5 grid gap-2 text-xs font-medium">
+              Email address
               <input
                 name="email"
                 type="email"
                 required
                 autoComplete="email"
-                className="h-12 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-400/10 dark:border-white/10 dark:bg-slate-950/70 dark:text-white"
+                maxLength={254}
+                className="form-field"
                 placeholder="you@example.com"
               />
             </label>
-            <label className="mt-5 grid gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-              Message
+            <label className="mt-5 grid gap-2 text-xs font-medium">
+              Your message
               <textarea
                 name="message"
                 required
-                rows={7}
-                className="resize-none rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-400/10 dark:border-white/10 dark:bg-slate-950/70 dark:text-white"
-                placeholder="Tell me about the opportunity or collaboration."
+                rows={5}
+                maxLength={3000}
+                className="form-field resize-y"
+                placeholder="Your message"
               />
             </label>
-            <button
-              type="submit"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-slate-950/15 transition hover:-translate-y-0.5 hover:bg-sky-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 sm:w-auto dark:bg-white dark:text-slate-950 dark:hover:bg-sky-200"
-            >
-              Send Now
-              <Send size={17} aria-hidden="true" />
-            </button>
-          </motion.form>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <p className="max-w-[180px] text-[11px] leading-5 text-muted">
+                Opens in your email app.
+              </p>
+              <button type="submit" className="button-primary">
+                Open email draft
+                <Send size={15} aria-hidden="true" />
+              </button>
+            </div>
+            <p role="status" className="mt-3 text-xs leading-5 text-muted">
+              {draftOpened
+                ? "Review and send in your email app. If it did not open, copy the email address."
+                : ""}
+            </p>
+          </form>
         </div>
       </div>
     </section>

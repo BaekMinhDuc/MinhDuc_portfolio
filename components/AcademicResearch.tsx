@@ -1,63 +1,71 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { GraduationCap } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, SectionHeader, staggerContainer } from "./SectionHeader";
+
+const tones = ["tone-blue", "tone-violet", "tone-accent"];
 
 export function AcademicResearch() {
   return (
     <section id="research" className="section-padding">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Academic Research"
-          description="Research presented at HUST student scientific research conferences, covering multi-camera monitoring, Vietnamese speech AI, and CPU-only face detection."
-          align="center"
-        />
-
+      <div className="page-container">
+        <SectionHeader number="04" title="Research" />
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="mt-12 grid gap-5 lg:grid-cols-3"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-5 lg:grid-cols-3"
         >
-          {portfolio.research.map((item) => {
+          {portfolio.research.map((item, index) => {
             const Icon = item.icon;
-
             return (
               <motion.article
                 key={item.title}
                 variants={fadeUp}
-                className="rounded-lg border border-slate-200 bg-white/85 p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-500/10 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-cyan-300/60"
+                className={`research-card ${tones[index % tones.length]}`}
               >
-                <div className="mb-6 grid justify-items-center gap-4">
-                  <div className="grid size-12 place-items-center rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
-                    <Icon size={23} aria-hidden="true" />
-                  </div>
-                  {item.badge ? (
-                    <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase leading-5 text-cyan-700 dark:text-cyan-300">
-                      {item.badge}
-                    </span>
-                  ) : null}
-                  <span className="text-pretty rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold leading-5 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
-                    {item.focus}
+                <div className="flex items-center gap-3 px-6 pt-6">
+                  <span className="icon-box tone-icon">
+                    <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-medium text-[var(--tone)]">
+                    {item.category}
                   </span>
                 </div>
-                <h3 className="text-balance text-xl font-semibold leading-snug text-slate-950 dark:text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-pretty text-sm leading-7 text-slate-600 dark:text-slate-300">
-                  {item.description}
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-2">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-white/10 dark:text-slate-300"
-                    >
-                      {tag}
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-[11px] leading-5 text-muted">
+                    {item.focus}
+                  </p>
+                  <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight">
+                    {item.title}
+                  </h3>
+                  {item.badge && (
+                    <span className="pill mt-3 w-fit">
+                      <GraduationCap size={13} aria-hidden="true" />
+                      {item.badge}
                     </span>
-                  ))}
+                  )}
+                  <p className="mb-5 mt-4 text-[13px] leading-6 text-muted">
+                    {item.description}
+                  </p>
+                  <div className="mt-auto border-t border-line pt-5">
+                    <p className="text-xl font-semibold tracking-tight text-[var(--tone)]">
+                      {item.metric}
+                    </p>
+                    <p className="mt-1 text-[11px] text-muted">
+                      {item.metricLabel}
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {item.tags.map((tag) => (
+                        <span key={tag} className="tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </motion.article>
             );

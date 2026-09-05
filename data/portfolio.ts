@@ -12,7 +12,7 @@ import {
   Mic,
   Network,
   Radar,
-  Rocket,
+  Wrench,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -68,6 +68,9 @@ export type Project = {
 
 export type ResearchItem = {
   title: string;
+  category: string;
+  metric: string;
+  metricLabel: string;
   focus: string;
   badge?: string;
   description: string;
@@ -109,13 +112,12 @@ export const portfolio = {
     titles: [
       "AI Engineer",
       "AI Researcher",
-      "AI Intern",
       "Edge AI Engineer",
       "Computer Vision Engineer",
       "Speech AI Researcher",
     ],
     intro:
-      "AI Engineer and AI Researcher focused on applied Machine Learning, Computer Vision, model optimization, and real-time AI deployment for edge devices and AIoT systems.",
+      "Building and optimizing AI models for real-time deployment on edge devices.",
     email: "mcminhduc2004@gmail.com",
     phone: "0975780383",
     github: "https://github.com/BaekMinhDuc",
@@ -132,48 +134,50 @@ export const portfolio = {
     { label: "Contact", href: "#contact", id: "contact" },
   ] satisfies NavItem[],
   about:
-    "I am an AI Engineer and AI Researcher with hands-on experience in applied Machine Learning, Computer Vision, model optimization, and AI deployment on edge devices. My work includes camera-based behavior and event analysis, object detection, face recognition, Vietnamese voice-to-text, and AIoT systems optimized for practical performance.",
+    "My work covers camera-based behavior analysis, object detection, face recognition, and Vietnamese speech recognition. I focus on model optimization and deployment on edge devices and AIoT systems.",
   highlights: [
     {
       title: "Edge AI Deployment",
-      description: "Deploying optimized AI models on edge devices with limited computational resources.",
+      description: "Deploying AI models on resource-constrained devices.",
       icon: Cpu,
     },
     {
       title: "Model Optimization",
-      description: "Pruning, knowledge distillation, ONNX export, TensorRT acceleration, and efficient inference.",
+      description: "Pruning, knowledge distillation, ONNX, and TensorRT.",
       icon: Zap,
     },
     {
       title: "Computer Vision",
-      description: "Object detection, face recognition, person search, traffic monitoring, and video analytics.",
+      description:
+        "Object detection, face recognition, person search, traffic monitoring, and video analytics.",
       icon: Eye,
     },
     {
       title: "Speech Recognition",
-      description: "Vietnamese ASR with speaker recognition, diarization, and real-time microphone input.",
+      description:
+        "Vietnamese ASR with speaker recognition, diarization, and real-time microphone input.",
       icon: Mic,
     },
     {
       title: "AIoT Systems",
-      description: "Applied AI systems connecting camera streams, embedded devices, and edge compute.",
+      description: "Connecting cameras, embedded devices, and edge AI.",
       icon: Network,
     },
     {
       title: "Real-time Inference",
-      description: "Parallel AI pipelines designed for throughput, latency, and deployment stability.",
+      description: "Parallel pipelines for low latency and stable throughput.",
       icon: Radar,
     },
   ] satisfies Highlight[],
   experience: [
     {
-      company: "HANET TECHNOLOGY JSC - G-Group Technology Corporation",
-      role: "AI Intern",
+      company: "HANET TECHNOLOGY JSC - G Group Technology Corporation",
+      role: "AI Engineer",
       period: "05/2026 - Present",
-      type: "Internship",
+      type: "Industry",
       description: [
-        "Developed AI solutions for behavior and event analysis using camera-based systems for real-world surveillance applications.",
-        "Optimized and deployed AI models on edge devices to achieve efficient real-time inference with limited computational resources.",
+        "Developed camera-based AI for behavior and event analysis.",
+        "Optimized and deployed models for real-time inference on edge devices.",
       ],
     },
     {
@@ -182,16 +186,16 @@ export const portfolio = {
       period: "03/2025 - Present",
       type: "Research",
       description: [
-        "Member of the AI research group and the AI/ML training team.",
-        "Conducted applied research in Machine Learning and Computer Vision projects.",
-        "Collaborated on algorithm development, model optimization, and AI system prototyping.",
-        "Built and optimized AI models for real-world and AIoT applications with a focus on performance and efficiency.",
+        "Member of the AI research group and AI/ML training team.",
+        "Conducted applied Machine Learning and Computer Vision research.",
+        "Developed algorithms, optimized models, and prototyped AIoT systems.",
       ],
     },
   ] satisfies TimelineEntry[],
   education: {
     school: "Hanoi University of Science and Technology",
-    degree: "Bachelor's Degree in Electronics and Telecommunications Engineering",
+    degree:
+      "Bachelor's Degree in Electronics and Telecommunications Engineering",
     period: "10/2022 - 08/2026",
     focus: "Smart Embedded Systems & IoT",
   } satisfies Education,
@@ -204,12 +208,24 @@ export const portfolio = {
     {
       title: "AI / ML",
       icon: BrainCircuit,
-      skills: ["Deep Learning", "Model Optimization", "Face Recognition", "Speech Recognition"],
+      skills: [
+        "Deep Learning",
+        "Model Optimization",
+        "Face Recognition",
+        "Speech Recognition",
+      ],
     },
     {
       title: "Frameworks & Tools",
-      icon: Rocket,
-      skills: ["PyTorch", "OpenCV", "ONNX", "TensorRT", "NumPy", "CUDA Toolkit"],
+      icon: Wrench,
+      skills: [
+        "PyTorch",
+        "OpenCV",
+        "ONNX",
+        "TensorRT",
+        "NumPy",
+        "CUDA Toolkit",
+      ],
     },
   ] satisfies SkillGroup[],
   projects: [
@@ -218,10 +234,13 @@ export const portfolio = {
       period: "09/2025 - Present",
       role: "AI Engineer",
       description:
-        "Optimized object detection and face recognition models for Edge AI deployment, focusing on model compression to improve inference speed, reduce computational cost, and maintain accuracy in real-time multi-camera systems.",
-      problem: "Deploy accurate object detection and face recognition in banking camera workloads under edge-device constraints.",
-      contribution: "Optimized models for compression, export, and deployment readiness across ONNX/TensorRT-oriented pipelines.",
-      result: "Improved deployment efficiency for real-time multi-camera inference while preserving practical recognition accuracy.",
+        "Object detection and face recognition for real-time banking camera systems on edge devices.",
+      problem:
+        "Run accurate detection and recognition within edge-device compute limits.",
+      contribution:
+        "Compressed models and prepared ONNX/TensorRT deployment pipelines.",
+      result:
+        "Improved multi-camera inference efficiency while preserving recognition accuracy.",
       technical: ["Pruning", "Knowledge Distillation", "Edge AI Optimization"],
       tools: ["PyTorch", "TensorRT", "ONNX", "OpenCV", "NVIDIA Jetson"],
     },
@@ -229,27 +248,42 @@ export const portfolio = {
   research: [
     {
       title: "Civil Intelligent Sensing System",
+      category: "Computer Vision",
+      metric: "60 cameras",
+      metricLabel: "15–20 FPS · Jetson AGX Orin",
       focus: "43rd HUST Student Scientific Research Conference | 05/2026",
       description:
-        "Built a real-time urban monitoring system across multiple cameras on Jetson AGX Orin, using VLMs, attribute-based person search, and parallel AI pipelines, achieving 15-20 FPS across 60 cameras on edge devices.",
-      tags: ["Jetson AGX Orin", "VLMs", "Attribute-based Person Search", "60 Cameras", "15-20 FPS"],
+        "Built a multi-camera urban monitoring system on Jetson AGX Orin with VLMs, attribute-based person search, and parallel AI pipelines.",
+      tags: ["Jetson AGX Orin", "VLMs", "Attribute-based Person Search"],
       icon: Eye,
     },
     {
-      title: "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",
+      title:
+        "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",
+      category: "Speech AI",
+      metric: "Vietnamese ASR",
+      metricLabel: "Real-time · Live microphone input",
       focus: "43rd HUST Student Scientific Research Conference | 05/2026",
       badge: "Graduation Thesis",
       description:
-        "Developed a Vietnamese Voice-to-Text system using state-of-the-art automatic speech recognition models, supporting speaker recognition and speaker diarization, optimized for real-time inference on edge devices from live microphone input.",
-      tags: ["Vietnamese ASR", "Speaker Recognition", "Speaker Diarization", "Edge Inference"],
+        "Built a Vietnamese ASR system for edge devices with speaker recognition, diarization, and live microphone input.",
+      tags: [
+        "Vietnamese ASR",
+        "Speaker Recognition",
+        "Speaker Diarization",
+        "Edge Inference",
+      ],
       icon: Mic,
     },
     {
       title: "Multi-Camera Face Detection on CPU-Only Systems",
+      category: "Model Optimization",
+      metric: "12 camera streams",
+      metricLabel: "10 FPS · CPU-only inference",
       focus: "42nd HUST Student Scientific Research Conference | 05/2025",
       description:
-        "Optimized a multi-camera AI system for face detection by compressing the YOLOv3 model and improving the video decoding pipeline, enabling real-time processing of 12 camera streams at 10 FPS on CPU.",
-      tags: ["YOLOv3 Compression", "CPU-only Inference", "12 Camera Streams", "10 FPS"],
+        "Compressed YOLOv3 and optimized video decoding for multi-camera face detection on CPU.",
+      tags: ["YOLOv3 Compression", "CPU-only Inference"],
       icon: ShieldCheck,
     },
   ] satisfies ResearchItem[],
@@ -258,7 +292,8 @@ export const portfolio = {
       title: "HUST Graduation Thesis Defense 2025.2",
       date: "2026",
       achievement: "Best Thesis of the Defense Committee",
-      project: "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",
+      project:
+        "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",
       description:
         "Awarded Best Thesis by the defense committee at the School of Electrical and Electronic Engineering.",
       icon: GraduationCap,
@@ -286,16 +321,27 @@ export const portfolio = {
       date: "11/2025",
       achievement: "Top 5 in the Northern Region",
       project: "Smart Urban Monitoring Using Edge Computing Technology",
-      description: "Achieved Top 5 in the Northern Region with an edge-computing urban monitoring project.",
+      description:
+        "Achieved Top 5 in the Northern Region with an edge-computing urban monitoring project.",
       icon: Award,
     },
   ] satisfies AwardEntry[],
   featuredCertificates: [
     {
+      title: "Best Thesis of the Defense Committee",
+      date: "07/2026",
+      issuer: "School of Electrical and Electronic Engineering, HUST",
+      description:
+        "Best thesis of the graduation defense committee, semester 2025.2.",
+      image: "/certificates/best-thesis.jpg",
+      pdf: "/certificates/best-thesis.pdf",
+    },
+    {
       title: "First Prize Student Research Award",
       date: "05/2026",
       issuer: "Hanoi University of Science and Technology",
-      description: "First Prize for Civil Sensing Intelligent System at the university-level student research award.",
+      description:
+        "First Prize for Civil Sensing Intelligent System at the university-level student research award.",
       image: "/certificates/research-award.jpg",
       pdf: "/certificates/research-award.pdf",
     },
@@ -303,7 +349,8 @@ export const portfolio = {
       title: "Civil Sensing Intelligent System Certificate",
       date: "05/2026",
       issuer: "43rd HUST Student Research Conference",
-      description: "Certificate for the Civil Sensing Intelligent System research project.",
+      description:
+        "Certificate for the Civil Sensing Intelligent System research project.",
       image: "/certificates/civil-sensing-certificate.jpg",
       pdf: "/certificates/civil-sensing-certificate.pdf",
     },
@@ -311,7 +358,8 @@ export const portfolio = {
       title: "Voice Recognition on Edge Devices Certificate",
       date: "05/2026",
       issuer: "43rd HUST Student Research Conference",
-      description: "Certificate for efficient Vietnamese multi-speaker speech and voice recognition on edge devices.",
+      description:
+        "Certificate for efficient Vietnamese multi-speaker speech and voice recognition on edge devices.",
       image: "/certificates/voice-recognition-certificate.jpg",
       pdf: "/certificates/voice-recognition-certificate.pdf",
     },
@@ -319,7 +367,8 @@ export const portfolio = {
       title: "2026 Best AI Awards Finalist",
       date: "04/2026",
       issuer: "Ministry of Economic Affairs, Taiwan",
-      description: "Finalist certificate in the AI Application / International Company category for the Civil Intelligent Sensing System.",
+      description:
+        "Finalist certificate in the AI Application / International Company category for the Civil Intelligent Sensing System.",
       image: "/certificates/best-ai-awards-taiwan.jpg",
       pdf: "/certificates/best-ai-awards-taiwan.pdf",
     },
@@ -327,7 +376,8 @@ export const portfolio = {
       title: "42nd HUST Student Research Conference",
       date: "06/2025",
       issuer: "Hanoi University of Science and Technology",
-      description: "Certificate of participation in the 42nd Student Research Conference with CPU-only multi-camera face detection research.",
+      description:
+        "Certificate of participation in the 42nd Student Research Conference with CPU-only multi-camera face detection research.",
       image: "/certificates/student-research-conference-42.jpg",
       pdf: "/certificates/student-research-conference-42.pdf",
     },
@@ -353,9 +403,21 @@ export const portfolio = {
     },
   ] satisfies ContactLink[],
   quickFacts: [
-    { label: "Degree", value: "Electronics & Telecommunications", icon: GraduationCap },
-    { label: "Research", value: "HUST Student Scientific Research", icon: Sparkles },
+    {
+      label: "Degree",
+      value: "Electronics & Telecommunications",
+      icon: GraduationCap,
+    },
+    {
+      label: "Research",
+      value: "HUST Student Scientific Research",
+      icon: Sparkles,
+    },
     { label: "Focus", value: "Smart Embedded Systems & IoT", icon: Sparkles },
-    { label: "Current", value: "AI Intern and AI Researcher", icon: BadgeCheck },
+    {
+      label: "Current",
+      value: "AI Engineer and AI Researcher",
+      icon: BadgeCheck,
+    },
   ],
 };

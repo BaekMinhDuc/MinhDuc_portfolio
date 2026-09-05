@@ -1,79 +1,99 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, GraduationCap } from "lucide-react";
+import { BookOpen, CalendarDays, GraduationCap } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { fadeUp, SectionHeader, staggerContainer } from "./SectionHeader";
 import { SkillCard } from "./SkillCard";
 
+const tones = [
+  "tone-accent",
+  "tone-amber",
+  "tone-blue",
+  "tone-violet",
+  "tone-accent",
+  "tone-blue",
+];
+
 export function About() {
   return (
-    <section id="about" className="section-padding">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <SectionHeader title="Education & Skills" description={portfolio.about} align="center" />
-
-        <div className="mx-auto mt-12 grid max-w-6xl gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-          <motion.article
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            className="flex flex-col justify-center rounded-lg border border-slate-200 bg-white/90 p-7 text-center shadow-sm dark:border-white/10 dark:bg-white/[0.04]"
-          >
-            <div className="mx-auto grid size-14 place-items-center rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300">
-              <GraduationCap size={26} aria-hidden="true" />
+    <section id="about" className="section-padding section-alt">
+      <div className="page-container">
+        <SectionHeader number="01" title="Education & Skills" />
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+          <div>
+            <p className="text-[15px] leading-8 text-muted">
+              {portfolio.about}
+            </p>
+            <article className="education-card panel mt-7 p-6 sm:p-7">
+              <div className="flex items-center gap-3">
+                <span className="icon-box tone-blue tone-icon">
+                  <GraduationCap
+                    size={23}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </span>
+                <p className="eyebrow text-muted">Education</p>
+              </div>
+              <h3 className="education-school mt-5 font-semibold">
+                {portfolio.education.school}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-muted">
+                {portfolio.education.degree}
+              </p>
+              <div className="mt-5 flex items-center gap-2 text-xs text-muted">
+                <CalendarDays size={14} aria-hidden="true" />
+                {portfolio.education.period}
+              </div>
+              <div className="mt-5 border-t border-line pt-4">
+                <span className="flex items-center gap-2 text-xs font-medium text-blue">
+                  <BookOpen size={15} aria-hidden="true" />
+                  {portfolio.education.focus}
+                </span>
+              </div>
+            </article>
+          </div>
+          <div>
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-sm font-semibold">Technical skills</h3>
             </div>
-            <p className="mt-5 text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
-              Education
-            </p>
-            <h3 className="mx-auto mt-2 max-w-md text-balance text-2xl font-semibold leading-tight text-slate-950 dark:text-white">
-              {portfolio.education.school}
-            </h3>
-            <p className="mx-auto mt-4 max-w-md text-balance text-base font-semibold leading-7 text-slate-800 dark:text-slate-100">
-              {portfolio.education.degree}
-            </p>
-            <p className="mx-auto mt-6 w-fit rounded-lg bg-slate-50 px-6 py-4 text-sm text-slate-600 dark:bg-white/[0.04] dark:text-slate-300">
-              {portfolio.education.period}
-            </p>
-            <p className="mx-auto mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-sky-500/10 px-4 py-2 text-sm font-semibold text-sky-700 dark:text-sky-300">
-              <BookOpen size={16} aria-hidden="true" />
-              {portfolio.education.focus}
-            </p>
-          </motion.article>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid gap-5"
-          >
-            {portfolio.skillGroups.map((group) => (
-              <SkillCard key={group.title} group={group} />
-            ))}
-          </motion.div>
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              className="grid gap-3"
+            >
+              {portfolio.skillGroups.map((group, index) => (
+                <SkillCard key={group.title} group={group} index={index} />
+              ))}
+            </motion.div>
+          </div>
         </div>
-
+        <div className="mb-6 mt-14 flex items-center justify-between">
+          <h3 className="text-lg font-semibold tracking-tight">Expertise</h3>
+        </div>
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid gap-4 text-center sm:grid-cols-2 lg:grid-cols-3"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-x-7 gap-y-2 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {portfolio.highlights.map((item) => {
+          {portfolio.highlights.map((item, index) => {
             const Icon = item.icon;
-
             return (
               <motion.article
                 key={item.title}
                 variants={fadeUp}
-                className="rounded-lg border border-slate-200 bg-white/85 p-6 shadow-sm transition hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-500/10 dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-sky-300/60"
+                className={`expertise-card ${tones[index]}`}
               >
-                <div className="mx-auto mb-5 grid size-12 place-items-center rounded-lg bg-slate-950 text-sky-200 dark:bg-white/10">
-                  <Icon size={23} aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-950 dark:text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                <span className="icon-box tone-icon mb-4">
+                  <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                </span>
+                <h4 className="text-sm font-semibold">{item.title}</h4>
+                <p className="mt-2 text-[13px] leading-6 text-muted">
                   {item.description}
                 </p>
               </motion.article>

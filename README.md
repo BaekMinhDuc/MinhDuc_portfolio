@@ -38,12 +38,11 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # Chay website
 
-Kich hoat moi truong Python tu thu muc workspace:
+Can cai Node.js 20.9 tro len, sau do chay tu thu muc repo:
 
 ```powershell
-cd D:\Code\CodePython
-.\.venv\Scripts\Activate.ps1
-cd .\ngo-minh-duc-portfolio
+cd D:\Code\MinhDuc_portfolio
+npm ci
 npm run dev
 ```
 
@@ -52,3 +51,12 @@ May khac trong cung mang co the mo `http://100.125.6.51:3000`.
 
 Sau khi thay doi `next.config.ts`, hay dung server bang `Ctrl+C` va chay lai
 `npm run dev`.
+
+## Portfolio customization
+
+- Edit profile information, experience, projects, research, and certificates in `data/portfolio.ts`.
+- Edit the light and dark palettes in `app/globals.css`. Semantic tokens control surfaces, text, borders, and a soft blue palette with muted violet and amber accents.
+- The initial theme follows the visitor's system preference. The theme button saves their choice locally.
+- The contact form opens an email draft in the visitor's mail app for review and sending.
+- CV and certificate PDFs are served from `public/`.
+- The certificate gallery scrolls automatically to the right. Hover or keyboard focus stops it; reduced-motion preferences use a static, scrollable gallery.

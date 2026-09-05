@@ -7,24 +7,23 @@ import { TimelineItem } from "./TimelineItem";
 
 export function Experience() {
   return (
-    <section id="experience" className="section-padding bg-sky-50/70 dark:bg-sky-950/20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Experience"
-          description="AI internship and research roles focused on camera-based computer vision, model optimization, and AIoT prototypes."
-          align="center"
-        />
-
+    <section id="experience" className="section-padding">
+      <div className="page-container">
+        <SectionHeader number="02" title="Experience" />
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="relative mt-14 grid gap-10"
+          viewport={{ once: true, amount: 0.1 }}
+          className="relative"
         >
-          <div className="absolute left-[197px] top-0 hidden h-full w-px bg-slate-200 sm:block dark:bg-white/10" />
+          <div className="timeline-line" aria-hidden="true" />
           {portfolio.experience.map((item, index) => (
-            <TimelineItem key={`${item.company}-${item.role}`} item={item} index={index} />
+            <TimelineItem
+              key={`${item.company}-${item.role}`}
+              item={item}
+              index={index}
+            />
           ))}
         </motion.div>
       </div>

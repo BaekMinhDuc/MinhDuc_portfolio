@@ -7,25 +7,18 @@ import { SectionHeader, staggerContainer } from "./SectionHeader";
 
 export function Projects() {
   return (
-    <section id="projects" className="section-padding bg-sky-50/70 dark:bg-sky-950/20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Technical Projects"
-          description="Production-oriented AI work on object detection, face recognition, and model compression for real-time multi-camera systems."
-          align="center"
-        />
-
+    <section id="projects" className="section-padding section-alt">
+      <div className="page-container">
+        <SectionHeader number="03" title="Projects" />
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className={`mt-12 grid gap-5 ${
-            portfolio.projects.length > 1 ? "lg:grid-cols-2" : "mx-auto w-full max-w-4xl"
-          }`}
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-7"
         >
-          {portfolio.projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+          {portfolio.projects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
           ))}
         </motion.div>
       </div>

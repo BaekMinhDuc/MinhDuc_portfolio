@@ -1,178 +1,181 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { portfolio } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [activeId, setActiveId] = useState("home");
   const [isOpen, setIsOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const sections = portfolio.nav
       .map((item) => document.getElementById(item.id))
-      .filter(Boolean) as HTMLElement[];
-
-    if (!sections.length) {
-      return;
-    }
-
-    let frameId: number | null = null;
-
+      .filter((section): section is HTMLElement => section !== null);
+    let frameId = 0;
     const updateActiveSection = () => {
-      const navOffset = 112;
-      const scrollPosition = window.scrollY + navOffset;
-      const viewportBottom = window.scrollY + window.innerHeight;
-      const pageBottom = document.documentElement.scrollHeight - 2;
-
-      if (viewportBottom >= pageBottom) {
-        setActiveId(sections[sections.length - 1].id);
-        return;
-      }
-
-      let currentId = sections[0].id;
-
-      for (const section of sections) {
-        if (section.offsetTop <= scrollPosition) {
-          currentId = section.id;
-        } else {
-          break;
-        }
-      }
-
-      setActiveId(currentId);
+      const position = window.scrollY + 130;
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+      const current = atBottom
+        ? sections.at(-1)
+        : sections.findLast((section) => section.offsetTop <= position);
+      if (current) setActiveId(current.id);
     };
-
-    const requestUpdate = () => {
-      if (frameId !== null) {
-        return;
-      }
-
-      frameId = window.requestAnimationFrame(() => {
-        frameId = null;
-        updateActiveSection();
-      });
+    const onScroll = () => {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(updateActiveSection);
     };
-
-    updateActiveSection();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    window.addEventListener("hashchange", requestUpdate);
-
+    const onResize = () => {
+      onScroll();
+      if (window.innerWidth >= 1024) setIsOpen(false);
+    };
+    frameId = requestAnimationFrame(updateActiveSection);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
     return () => {
-      if (frameId !== null) {
-        window.cancelAnimationFrame(frameId);
-      }
-
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-      window.removeEventListener("hashchange", requestUpdate);
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      )
+        setIsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [isOpen]);
+
+  function selectSection(id: string) {
+    setActiveId(id);
+    setIsOpen(false);
+  }
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-sky-100/80 bg-white/78 backdrop-blur-xl dark:border-sky-300/10 dark:bg-[#03111f]/80">
+    <header
+      ref={headerRef}
+      className="site-header fixed inset-x-0 top-0 z-50 border-b border-line"
+    >
       <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8"
+        className="page-container flex h-20 items-center justify-between gap-5"
         aria-label="Primary navigation"
       >
         <a
           href="#home"
           aria-label="Ngo Pham Minh Duc home"
-          onClick={() => setActiveId("home")}
-          className="group flex items-center gap-3"
+          onClick={() => selectSection("home")}
+          className="flex shrink-0 items-center gap-3"
         >
-          <span className="grid size-11 place-items-center rounded-lg bg-sky-950 text-sm font-bold text-white shadow-lg shadow-sky-500/20 dark:bg-sky-100 dark:text-sky-950">
-            ND
+          <span className="grid size-10 place-items-center rounded-xl bg-accent text-lg font-semibold tracking-[-.08em] text-accent-contrast">
+            md.
           </span>
-          <span className="hidden leading-tight sm:block">
-            <span className="block whitespace-nowrap text-sm font-semibold text-slate-950 dark:text-white">
-              Ngo Pham Minh Duc
-            </span>
-            <span className="block text-xs text-slate-500 dark:text-slate-400">AI / Edge AI</span>
+          <span className="hidden text-[13px] font-semibold sm:block lg:hidden xl:block">
+            Minh Duc
           </span>
         </a>
-
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-0.5 lg:flex">
           {portfolio.nav.map((item) => (
             <a
-              key={item.href}
+              key={item.id}
               href={item.href}
-              onClick={() => setActiveId(item.id)}
-              className={`rounded-full px-3 py-2 text-sm font-semibold transition ${
-                activeId === item.id
-                  ? "bg-sky-500/10 text-sky-700 dark:text-sky-200"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
-              }`}
+              onClick={() => selectSection(item.id)}
+              aria-current={activeId === item.id ? "location" : undefined}
+              className="nav-link"
             >
               {item.label}
             </a>
           ))}
         </div>
-
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <a
             href={portfolio.personal.cv}
             download
-            aria-label="Download Ngo Pham Minh Duc CV"
-            className="hidden items-center gap-2 rounded-full bg-sky-950 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-950/10 transition hover:bg-sky-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 md:inline-flex dark:bg-sky-100 dark:text-sky-950 dark:hover:bg-sky-200"
+            className="button-secondary hidden min-h-10 px-3.5 py-2 text-xs sm:inline-flex"
           >
-            <Download size={16} aria-hidden="true" />
+            <Download size={14} aria-hidden="true" />
             Resume
           </a>
-          <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             aria-label={isOpen ? "Close menu" : "Open menu"}
-            title={isOpen ? "Close menu" : "Open menu"}
-            onClick={() => setIsOpen((current) => !current)}
-            className="grid size-10 place-items-center rounded-full border border-sky-200/80 bg-white/80 text-slate-700 shadow-sm backdrop-blur transition hover:border-sky-400 hover:text-sky-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 lg:hidden dark:border-sky-300/10 dark:bg-[#03111f]/70 dark:text-slate-200"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen((open) => !open)}
+            className="icon-button lg:hidden"
           >
-            {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            {isOpen ? (
+              <X size={18} aria-hidden="true" />
+            ) : (
+              <Menu size={18} aria-hidden="true" />
+            )}
           </button>
         </div>
       </nav>
-
       <AnimatePresence>
-        {isOpen ? (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            className="border-t border-sky-100 bg-white px-5 py-4 shadow-xl lg:hidden dark:border-sky-300/10 dark:bg-[#03111f]"
+        {isOpen && (
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-line bg-surface lg:hidden"
           >
-            <div className="mx-auto grid max-w-7xl gap-2">
-              {portfolio.nav.map((item) => (
+            <div className="page-container grid max-h-[calc(100dvh-5rem)] gap-1 overflow-y-auto py-4">
+              {portfolio.nav.map((item, index) => (
                 <a
-                  key={item.href}
+                  key={item.id}
                   href={item.href}
-                  onClick={() => {
-                    setActiveId(item.id);
-                    setIsOpen(false);
-                  }}
-                  className={`rounded-lg px-4 py-3 text-sm font-semibold transition ${
-                    activeId === item.id
-                      ? "bg-sky-500/10 text-sky-700 dark:text-sky-200"
-                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10"
-                  }`}
+                  onClick={() => selectSection(item.id)}
+                  aria-current={activeId === item.id ? "location" : undefined}
+                  className="nav-link flex items-center justify-between px-4 py-3"
                 >
-                  {item.label}
+                  <span>
+                    <span className="mr-4 font-mono text-[10px] opacity-60">
+                      0{index}
+                    </span>
+                    {item.label}
+                  </span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               ))}
               <a
                 href={portfolio.personal.cv}
                 download
                 onClick={() => setIsOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-sky-950 px-4 py-3 text-sm font-semibold text-white dark:bg-sky-100 dark:text-sky-950"
+                className="button-primary mt-3"
               >
                 <Download size={16} aria-hidden="true" />
                 Download CV
               </a>
             </div>
-          </motion.div>
-        ) : null}
+          </motion.nav>
+        )}
       </AnimatePresence>
     </header>
   );

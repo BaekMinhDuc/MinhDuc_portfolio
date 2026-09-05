@@ -11,8 +11,11 @@ import { Projects } from "@/components/Projects";
 export default function Home() {
   return (
     <div className="min-h-screen bg-transparent text-foreground">
+      <a href="#main-content" className="skip-link button-primary">
+        Skip to content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Experience />
