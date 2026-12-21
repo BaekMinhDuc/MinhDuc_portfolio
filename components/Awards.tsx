@@ -9,7 +9,7 @@ export function Awards() {
   return (
     <section id="awards" className="section-padding section-alt">
       <div className="page-container">
-        <SectionHeader number="05" title="Honors & Awards" />
+        <SectionHeader title="Honors & Awards" />
         <motion.div
           variants={staggerContainer}
           initial="hidden"

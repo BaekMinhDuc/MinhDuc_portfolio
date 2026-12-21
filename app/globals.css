@@ -347,11 +347,6 @@ svg {
     font-weight: 550;
     letter-spacing: -0.035em;
   }
-  .section-number {
-    font-family: var(--font-geist-mono), monospace;
-    color: var(--accent);
-    font-size: 0.75rem;
-  }
   .expertise-card {
     padding: 1.4rem;
     border-top: 1px solid var(--border);

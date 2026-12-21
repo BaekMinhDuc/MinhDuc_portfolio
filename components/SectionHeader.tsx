@@ -1,6 +1,5 @@
 type SectionHeaderProps = {
   title: string;
-  number: string;
 };
 
 export const fadeUp = {
@@ -13,12 +12,9 @@ export const staggerContainer = {
   visible: { transition: { staggerChildren: 0.07 } },
 };
 
-export function SectionHeader({ title, number }: SectionHeaderProps) {
+export function SectionHeader({ title }: SectionHeaderProps) {
   return (
     <div className="section-header">
-      <span className="section-number" aria-hidden="true">
-        {number}
-      </span>
       <h2 className="section-heading">{title}</h2>
     </div>
   );

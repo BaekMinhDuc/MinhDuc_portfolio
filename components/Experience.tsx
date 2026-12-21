@@ -9,7 +9,7 @@ export function Experience() {
   return (
     <section id="experience" className="section-padding">
       <div className="page-container">
-        <SectionHeader number="02" title="Experience" />
+        <SectionHeader title="Experience" />
         <motion.div
           variants={staggerContainer}
           initial="hidden"

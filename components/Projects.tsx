@@ -9,7 +9,7 @@ export function Projects() {
   return (
     <section id="projects" className="section-padding section-alt">
       <div className="page-container">
-        <SectionHeader number="03" title="Projects" />
+        <SectionHeader title="Projects" />
         <motion.div
           variants={staggerContainer}
           initial="hidden"

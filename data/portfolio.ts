@@ -341,16 +341,16 @@ export const portfolio = {
       date: "05/2026",
       issuer: "Hanoi University of Science and Technology",
       description:
-        "First Prize for Civil Sensing Intelligent System at the university-level student research award.",
+        "First Prize for Civil Intelligent Sensing System at the university-level student research award.",
       image: "/certificates/research-award.jpg",
       pdf: "/certificates/research-award.pdf",
     },
     {
-      title: "Civil Sensing Intelligent System Certificate",
+      title: "Civil Intelligent Sensing System Certificate",
       date: "05/2026",
       issuer: "43rd HUST Student Research Conference",
       description:
-        "Certificate for the Civil Sensing Intelligent System research project.",
+        "Certificate for the Civil Intelligent Sensing System research project.",
       image: "/certificates/civil-sensing-certificate.jpg",
       pdf: "/certificates/civil-sensing-certificate.pdf",
     },

@@ -39,7 +39,7 @@ export function Contact() {
   return (
     <section id="contact" className="section-padding">
       <div className="page-container">
-        <SectionHeader number="06" title="Contact" />
+        <SectionHeader title="Contact" />
         <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
           <div>
             <p className="mb-6 max-w-md text-sm leading-7 text-muted">

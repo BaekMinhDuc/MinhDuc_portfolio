@@ -11,7 +11,7 @@ export function AcademicResearch() {
   return (
     <section id="research" className="section-padding">
       <div className="page-container">
-        <SectionHeader number="04" title="Research" />
+        <SectionHeader title="Research" />
         <motion.div
           variants={staggerContainer}
           initial="hidden"

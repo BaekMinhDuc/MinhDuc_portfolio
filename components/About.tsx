@@ -19,7 +19,7 @@ export function About() {
   return (
     <section id="about" className="section-padding section-alt">
       <div className="page-container">
-        <SectionHeader number="01" title="Education & Skills" />
+        <SectionHeader title="Education & Skills" />
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div>
             <p className="text-[15px] leading-8 text-muted">
