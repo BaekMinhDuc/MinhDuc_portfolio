@@ -58,7 +58,7 @@ export function AcademicResearch() {
                     <p className="mt-1 text-[11px] text-muted">
                       {item.metricLabel}
                     </p>
-                    <div className="mt-5 flex flex-wrap gap-1.5">
+                    <div className="mt-5 flex flex-wrap content-start gap-1.5 lg:min-h-[4.25rem]">
                       {item.tags.map((tag) => (
                         <span key={tag} className="tag">
                           {tag}

@@ -8,15 +8,14 @@ import {
   Cpu,
   Eye,
   GraduationCap,
+  Languages,
   Mail,
   Mic,
-  Network,
   Radar,
   Wrench,
   ShieldCheck,
   Sparkles,
   Trophy,
-  Zap,
 } from "lucide-react";
 
 export type NavItem = {
@@ -64,6 +63,7 @@ export type Project = {
   technical?: string[];
   tools?: string[];
   highlights?: string[];
+  icon?: LucideIcon;
 };
 
 export type ResearchItem = {
@@ -119,7 +119,6 @@ export const portfolio = {
     intro:
       "Building and optimizing AI models for real-time deployment on edge devices.",
     email: "mcminhduc2004@gmail.com",
-    phone: "0975780383",
     github: "https://github.com/BaekMinhDuc",
     linkedin: "https://www.linkedin.com/in/baekminhduc",
     cv: "/Ngo_Pham_Minh_Duc_CV.pdf",
@@ -138,34 +137,26 @@ export const portfolio = {
   highlights: [
     {
       title: "Edge AI Deployment",
-      description: "Deploying AI models on resource-constrained devices.",
+      description:
+        "Compressing models and running them on NVIDIA Jetson and Qualcomm NPUs.",
       icon: Cpu,
-    },
-    {
-      title: "Model Optimization",
-      description: "Pruning, knowledge distillation, ONNX, and TensorRT.",
-      icon: Zap,
     },
     {
       title: "Computer Vision",
       description:
-        "Object detection, face recognition, person search, traffic monitoring, and video analytics.",
+        "Object detection, face recognition, person search, and video analytics.",
       icon: Eye,
     },
     {
-      title: "Speech Recognition",
+      title: "Speech AI",
       description:
-        "Vietnamese ASR with speaker recognition, diarization, and real-time microphone input.",
+        "Vietnamese ASR, speaker recognition, diarization, and speech translation.",
       icon: Mic,
     },
     {
-      title: "AIoT Systems",
-      description: "Connecting cameras, embedded devices, and edge AI.",
-      icon: Network,
-    },
-    {
       title: "Real-time Inference",
-      description: "Parallel pipelines for low latency and stable throughput.",
+      description:
+        "Parallel pipelines for cameras and audio with low, stable latency.",
       icon: Radar,
     },
   ] satisfies Highlight[],
@@ -230,6 +221,27 @@ export const portfolio = {
   ] satisfies SkillGroup[],
   projects: [
     {
+      title: "Real-Time Vietnamese–English Speech Translation on Qualcomm NPU",
+      period: "07/2026 - Present",
+      role: "AI Engineer",
+      icon: Languages,
+      description:
+        "Two-way voice translation for face-to-face conversations, running fully offline on a Qualcomm QCS6490 device.",
+      problem:
+        "Run speech recognition, an LLM translator, and speech synthesis together on one Hexagon V68 NPU with 8 GB of RAM and no network.",
+      contribution:
+        "Quantized and deployed the ASR, Qwen3-0.6B, and TTS models to the NPU, and built the streaming pipeline that connects them.",
+      result:
+        "Translated speech starts about 1.6 s on average after the speaker stops, with live captions while they talk.",
+      technical: [
+        "Streaming ASR",
+        "LLM Translation",
+        "Text-to-Speech",
+        "W8A16 Quantization",
+      ],
+      tools: ["Qualcomm QAIRT", "Hexagon NPU", "C++", "Python"],
+    },
+    {
       title: "Optimized AI Models for Banking Operations",
       period: "09/2025 - Present",
       role: "AI Engineer",
@@ -290,7 +302,7 @@ export const portfolio = {
   awards: [
     {
       title: "HUST Graduation Thesis Defense 2025.2",
-      date: "2026",
+      date: "07/2026",
       achievement: "Best Thesis of the Defense Committee",
       project:
         "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",

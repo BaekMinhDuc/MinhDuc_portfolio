@@ -147,7 +147,7 @@ export function Navbar() {
             className="overflow-hidden border-t border-line bg-surface lg:hidden"
           >
             <div className="page-container grid max-h-[calc(100dvh-5rem)] gap-1 overflow-y-auto py-4">
-              {portfolio.nav.map((item, index) => (
+              {portfolio.nav.map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
@@ -155,12 +155,7 @@ export function Navbar() {
                   aria-current={activeId === item.id ? "location" : undefined}
                   className="nav-link flex items-center justify-between px-4 py-3"
                 >
-                  <span>
-                    <span className="mr-4 font-mono text-[10px] opacity-60">
-                      0{index}
-                    </span>
-                    {item.label}
-                  </span>
+                  <span>{item.label}</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               ))}

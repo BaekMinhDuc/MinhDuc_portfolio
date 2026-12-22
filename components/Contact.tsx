@@ -23,15 +23,11 @@ export function Contact() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
-    const phone = String(formData.get("phone") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
     const subject = encodeURIComponent(
       `Portfolio contact from ${name || "visitor"}`,
     );
-    const body = encodeURIComponent(
-      `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\n${message}`,
-    );
+    const body = encodeURIComponent(`${message}\n\n${name}`);
     window.location.href = `mailto:${portfolio.personal.email}?subject=${subject}&body=${body}`;
     setDraftOpened(true);
   }
@@ -101,43 +97,15 @@ export function Contact() {
                 <h3 className="text-base font-semibold">Send a message</h3>
               </div>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-2 text-xs font-medium">
-                Your name
-                <input
-                  name="name"
-                  required
-                  autoComplete="name"
-                  maxLength={120}
-                  className="form-field"
-                  placeholder="Your name"
-                />
-              </label>
-              <label className="grid gap-2 text-xs font-medium">
-                <span>
-                  Phone{" "}
-                  <span className="font-normal text-muted">(optional)</span>
-                </span>
-                <input
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  maxLength={40}
-                  className="form-field"
-                  placeholder="Your phone number"
-                />
-              </label>
-            </div>
-            <label className="mt-5 grid gap-2 text-xs font-medium">
-              Email address
+            <label className="grid gap-2 text-xs font-medium">
+              Your name
               <input
-                name="email"
-                type="email"
+                name="name"
                 required
-                autoComplete="email"
-                maxLength={254}
+                autoComplete="name"
+                maxLength={120}
                 className="form-field"
-                placeholder="you@example.com"
+                placeholder="Your name"
               />
             </label>
             <label className="mt-5 grid gap-2 text-xs font-medium">

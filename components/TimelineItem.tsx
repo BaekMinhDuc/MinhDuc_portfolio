@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, BriefcaseBusiness, FlaskConical } from "lucide-react";
+import { BriefcaseBusiness, FlaskConical } from "lucide-react";
 import type { TimelineEntry } from "@/data/portfolio";
 import { fadeUp } from "./SectionHeader";
 
@@ -17,12 +17,6 @@ export function TimelineItem({
     <motion.article variants={fadeUp} className="timeline-item">
       <div className="pt-1">
         <p className="font-mono text-xs text-muted">{item.period}</p>
-        {item.period.includes("Present") && (
-          <span className="mt-3 inline-flex items-center gap-2 text-[11px] text-accent">
-            <span className="status-dot" />
-            Current position
-          </span>
-        )}
       </div>
       <div
         className={`panel p-6 sm:p-7 ${index === 1 ? "tone-violet" : "tone-accent"}`}
@@ -47,11 +41,7 @@ export function TimelineItem({
               key={detail}
               className="flex gap-3 text-sm leading-7 text-muted"
             >
-              <ArrowUpRight
-                size={14}
-                className="mt-1.5 text-accent"
-                aria-hidden="true"
-              />
+              <span className="list-dot" aria-hidden="true" />
               <span>{detail}</span>
             </li>
           ))}

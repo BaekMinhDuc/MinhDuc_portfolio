@@ -6,6 +6,7 @@ import type { Project } from "@/data/portfolio";
 import { fadeUp } from "./SectionHeader";
 
 export function ProjectCard({ project }: { project: Project }) {
+  const ProjectIcon = project.icon ?? Cpu;
   const tags = project.highlights ?? [
     ...(project.technical ?? []),
     ...(project.tools ?? []),
@@ -34,7 +35,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <motion.article variants={fadeUp} className="panel p-6 sm:p-8">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <span className="icon-box">
-          <Cpu size={23} strokeWidth={1.6} aria-hidden="true" />
+          <ProjectIcon size={23} strokeWidth={1.6} aria-hidden="true" />
         </span>
         <span className="font-mono text-xs text-muted">{project.period}</span>
       </div>

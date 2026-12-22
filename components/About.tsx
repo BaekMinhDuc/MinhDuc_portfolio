@@ -8,21 +8,19 @@ import { SkillCard } from "./SkillCard";
 
 const tones = [
   "tone-accent",
-  "tone-amber",
   "tone-blue",
   "tone-violet",
   "tone-accent",
-  "tone-blue",
 ];
 
 export function About() {
   return (
     <section id="about" className="section-padding section-alt">
       <div className="page-container">
-        <SectionHeader title="Education & Skills" />
+        <SectionHeader title="About" />
         <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div>
-            <p className="text-[15px] leading-8 text-muted">
+            <p className="text-[15px] leading-7 text-muted">
               {portfolio.about}
             </p>
             <article className="education-card panel mt-7 p-6 sm:p-7">
@@ -56,7 +54,9 @@ export function About() {
           </div>
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-sm font-semibold">Technical skills</h3>
+              <h3 className="text-lg font-semibold tracking-tight">
+                Technical skills
+              </h3>
             </div>
             <motion.div
               variants={staggerContainer}
@@ -79,7 +79,7 @@ export function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid gap-x-7 gap-y-2 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-x-7 sm:grid-cols-2 lg:grid-cols-4"
         >
           {portfolio.highlights.map((item, index) => {
             const Icon = item.icon;
@@ -89,13 +89,15 @@ export function About() {
                 variants={fadeUp}
                 className={`expertise-card ${tones[index]}`}
               >
-                <span className="icon-box tone-icon mb-4">
+                <span className="icon-box tone-icon">
                   <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
                 </span>
-                <h4 className="text-sm font-semibold">{item.title}</h4>
-                <p className="mt-2 text-[13px] leading-6 text-muted">
-                  {item.description}
-                </p>
+                <div>
+                  <h4 className="text-sm font-semibold">{item.title}</h4>
+                  <p className="mt-2 text-[13px] leading-6 text-muted">
+                    {item.description}
+                  </p>
+                </div>
               </motion.article>
             );
           })}

@@ -325,15 +325,16 @@ svg {
     border-radius: 14px;
     background: var(--surface);
   }
-  .status-dot {
-    position: relative;
-    display: inline-block;
-    width: 0.45rem;
-    height: 0.45rem;
+  .dark .hero-portrait img {
+    filter: brightness(0.86);
+  }
+  .list-dot {
+    width: 0.35rem;
+    height: 0.35rem;
     flex-shrink: 0;
+    margin-top: 0.7rem;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+    background: var(--tone, var(--accent));
   }
   .section-header {
     display: flex;
@@ -348,7 +349,10 @@ svg {
     letter-spacing: -0.035em;
   }
   .expertise-card {
-    padding: 1.4rem;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding-block: 1.4rem;
     border-top: 1px solid var(--border);
   }
   .education-card {
@@ -408,6 +412,13 @@ svg {
     container-type: inline-size;
     overflow: hidden;
     padding-block: 0.25rem 1.25rem;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 clamp(1.25rem, 6%, 4rem),
+      #000 calc(100% - clamp(1.25rem, 6%, 4rem)),
+      transparent
+    );
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
@@ -434,6 +445,7 @@ svg {
   }
   .certificate-viewport:has(:focus-visible) {
     overflow-x: auto;
+    mask-image: none;
   }
   .certificate-viewport:has(:focus-visible) .certificate-rail {
     animation: none;
@@ -490,7 +502,12 @@ svg {
       font-size: clamp(1.5rem, 6.5vw, 2.75rem);
     }
     .hero-portrait {
-      max-width: 260px;
+      max-width: 190px;
+      margin-inline: 0;
+    }
+    .expertise-card {
+      grid-template-columns: auto 1fr;
+      padding-block: 1.1rem;
     }
     .section-header {
       gap: 0.75rem;
@@ -525,6 +542,7 @@ svg {
   }
   .certificate-viewport {
     overflow-x: auto;
+    mask-image: none;
   }
   .certificate-rail {
     animation: none !important;
