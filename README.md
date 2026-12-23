@@ -2,7 +2,7 @@
 
 Personal portfolio of Ngo Pham Minh Duc, AI Engineer and AI Researcher.
 
-Live site: https://beakminhduc.vercel.app
+Live site: https://baekminhduc.vercel.app
 
 Built with Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, and next-themes. Deployed on Vercel.
 

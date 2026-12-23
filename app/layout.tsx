@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://beakminhduc.vercel.app"),
+  metadataBase: new URL("https://baekminhduc.vercel.app"),
   title: "beakminhduc | AI Engineer & AI Researcher",
   applicationName: "beakminhduc",
   description:
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "beakminhduc | AI Engineer & AI Researcher",
     description:
       "AI Engineer and AI Researcher focused on applied Machine Learning, Computer Vision, Speech AI, model optimization, and Edge AI deployment.",
-    url: "https://beakminhduc.vercel.app",
+    url: "https://baekminhduc.vercel.app",
     siteName: "beakminhduc",
     type: "website",
     locale: "en_US",
