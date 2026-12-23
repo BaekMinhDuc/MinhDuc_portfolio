@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
+import { LogoMark } from "./LogoMark";
 import { SocialIcon } from "./SocialIcon";
 
 export function Footer() {
@@ -7,9 +8,7 @@ export function Footer() {
     <footer className="border-t border-line bg-surface-soft py-7">
       <div className="page-container flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-base font-semibold tracking-[-.08em] text-accent">
-            md.
-          </span>
+          <LogoMark className="size-9 shrink-0 rounded-xl bg-accent-soft text-accent" />
           <div>
             <p className="text-xs font-semibold">{portfolio.personal.name}</p>
             <p className="mt-1 text-[11px] text-muted">

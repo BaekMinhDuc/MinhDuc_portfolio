@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { portfolio } from "@/data/portfolio";
+import { LogoMark } from "./LogoMark";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
@@ -88,9 +89,7 @@ export function Navbar() {
           onClick={() => selectSection("home")}
           className="flex shrink-0 items-center gap-3"
         >
-          <span className="grid size-10 place-items-center rounded-xl bg-accent text-lg font-semibold tracking-[-.08em] text-accent-contrast">
-            md.
-          </span>
+          <LogoMark className="size-10 rounded-xl bg-accent text-accent-contrast" />
           <span className="hidden text-[13px] font-semibold sm:block lg:hidden xl:block">
             Minh Duc
           </span>
