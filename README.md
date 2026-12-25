@@ -1,4 +1,4 @@
-# beakminhduc
+# baekminhduc
 
 Personal portfolio of Ngo Pham Minh Duc, AI Engineer and AI Researcher.
 
