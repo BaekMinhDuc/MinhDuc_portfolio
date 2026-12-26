@@ -167,8 +167,9 @@ export const portfolio = {
       period: "05/2026 - Present",
       type: "Industry",
       description: [
-        "Developed camera-based AI for behavior and event analysis.",
-        "Optimized and deployed models for real-time inference on edge devices.",
+        "Developed end-to-end AI vision systems for security surveillance and enterprise operations monitoring.",
+        "Compressed and deployed AI models on Jetson and Qualcomm edge devices, balancing accuracy and speed.",
+        "Applied VLMs and NVIDIA VSS to build AI agents that retrieve and report violations in surveillance video.",
       ],
     },
     {
