@@ -162,13 +162,13 @@ export const portfolio = {
   ] satisfies Highlight[],
   experience: [
     {
-      company: "HANET TECHNOLOGY JSC - G Group Technology Corporation",
+      company: "HANET TECHNOLOGY JSC - G-Group Technology Corporation",
       role: "AI Engineer",
       period: "05/2026 - Present",
       type: "Industry",
       description: [
-        "Developed end-to-end AI vision systems for security surveillance and enterprise operations monitoring.",
-        "Compressed and deployed AI models on Jetson and Qualcomm edge devices, balancing accuracy and speed.",
+        "Developed end-to-end AI vision systems for security and enterprise operations on 200+ live camera streams.",
+        "Compressed models to run 14 AI tasks at 30 FPS on Jetson Orin NX, and deployed models on Qualcomm devices.",
         "Applied VLMs and NVIDIA VSS to build AI agents that retrieve and report violations in surveillance video.",
       ],
     },
@@ -205,6 +205,17 @@ export const portfolio = {
         "Model Optimization",
         "Face Recognition",
         "Speech Recognition",
+        "VLMs",
+      ],
+    },
+    {
+      title: "Edge Deployment",
+      icon: Cpu,
+      skills: [
+        "TensorRT",
+        "DeepStream",
+        "Triton Inference Server",
+        "Qualcomm AI Runtime",
       ],
     },
     {
@@ -214,9 +225,11 @@ export const portfolio = {
         "PyTorch",
         "OpenCV",
         "ONNX",
-        "TensorRT",
         "NumPy",
         "CUDA Toolkit",
+        "Docker",
+        "Linux",
+        "Git",
       ],
     },
   ] satisfies SkillGroup[],
@@ -225,6 +238,7 @@ export const portfolio = {
       title: "Real-Time Vietnamese–English Speech Translation on Qualcomm NPU",
       period: "07/2026 - Present",
       role: "AI Engineer",
+      event: "EDABK Lab team project",
       icon: Languages,
       description:
         "Two-way voice translation for face-to-face conversations, running fully offline on a Qualcomm QCS6490 device.",
@@ -244,7 +258,7 @@ export const portfolio = {
     },
     {
       title: "Optimized AI Models for Banking Operations",
-      period: "09/2025 - Present",
+      period: "09/2025 - 12/2025",
       role: "AI Engineer",
       description:
         "Object detection and face recognition for real-time banking camera systems on edge devices.",
@@ -253,7 +267,7 @@ export const portfolio = {
       contribution:
         "Compressed models and prepared ONNX/TensorRT deployment pipelines.",
       result:
-        "Improved multi-camera inference efficiency while preserving recognition accuracy.",
+        "Kept 8 camera streams at 20–25 FPS while reducing computational cost.",
       technical: ["Pruning", "Knowledge Distillation", "Edge AI Optimization"],
       tools: ["PyTorch", "TensorRT", "ONNX", "OpenCV", "NVIDIA Jetson"],
     },
@@ -263,10 +277,10 @@ export const portfolio = {
       title: "Civil Intelligent Sensing System",
       category: "Computer Vision",
       metric: "60 cameras",
-      metricLabel: "15–20 FPS · Jetson AGX Orin",
+      metricLabel: "15–20 FPS each · One Jetson AGX Orin",
       focus: "43rd HUST Student Scientific Research Conference | 05/2026",
       description:
-        "Built a multi-camera urban monitoring system on Jetson AGX Orin with VLMs, attribute-based person search, and parallel AI pipelines.",
+        "Led a team of five building a real-time urban monitoring system. Developed the VLM stage that monitors scenes and verifies whether each reported event is a real violation.",
       tags: ["Jetson AGX Orin", "VLMs", "Attribute-based Person Search"],
       icon: Eye,
     },
@@ -274,12 +288,12 @@ export const portfolio = {
       title:
         "Efficient Vietnamese Multi-Speaker Speech and Voice Recognition on Edge Devices",
       category: "Speech AI",
-      metric: "Vietnamese ASR",
-      metricLabel: "Real-time · Live microphone input",
+      metric: "4.36% WER",
+      metricLabel: "VIVOS test set · RTF 0.033",
       focus: "43rd HUST Student Scientific Research Conference | 05/2026",
       badge: "Graduation Thesis",
       description:
-        "Built a Vietnamese ASR system for edge devices with speaker recognition, diarization, and live microphone input.",
+        "Built a real-time Vietnamese ASR system with speaker recognition and diarization on Jetson Orin Nano 8GB. WER is 13.34% on VLSP 2020 Task 1 and 19.56% on VietMed.",
       tags: [
         "Vietnamese ASR",
         "Speaker Recognition",
@@ -321,12 +335,12 @@ export const portfolio = {
       icon: Award,
     },
     {
-      title: "Best AI Award Taiwan 2026",
+      title: "2026 Best AI Awards, Taiwan",
       date: "04/2026",
-      achievement: "Finalist - International AI Applications Track",
+      achievement: "Finalist - AI Application, International Company Category",
       project: "Civil Intelligent Sensing System",
       description:
-        "Selected as a finalist in the International AI Applications Track with the project Civil Intelligent Sensing System.",
+        "Selected as a finalist in the AI Application, International Company category with the project Civil Intelligent Sensing System.",
       icon: Trophy,
     },
     {
